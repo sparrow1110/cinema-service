@@ -1,0 +1,18 @@
+<div class="col">
+    <div class="card movie-card h-100">
+        {% if movie.poster_url %}
+            <img src="{{ movie.poster_url }}" loading="lazy" class="card-img-top movie-poster" alt="">
+        {% else %}
+            <div class="movie-poster-placeholder d-flex align-items-center justify-content-center">
+                Нет постера
+            </div>
+        {% endif %}
+        <div class="card-body">
+            <span class="badge bg-secondary mb-2">{{ movie.get_content_type_display }}</span>
+            <h5 class="card-title">{{ movie.title }}</h5>
+            <p class="card-text text-soft small">{{ movie.year }} • {{ movie.genres.all|join:", " }}</p>
+            <p class="card-text">{{ movie.description|truncatechars:120 }}</p>
+            <a href="{% url 'movie_detail' movie.slug %}" class="btn btn-primary btn-sm">Подробнее</a>
+        </div>
+    </div>
+</div>

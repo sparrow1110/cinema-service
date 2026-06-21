@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<section class="hero-section mb-5 position-relative text-white">
+    <!-- Фоновое изображение -->
+    <div class="hero-bg" style="background-image: url('/static/images/hero-bg3.jpg'); background-size: cover; background-position: center; filter: brightness(0.5); height: 60vh; border-radius: 1rem;"></div>
+
+    <!-- Контент поверх фона -->
+    <div class="hero-content position-absolute top-50 start-50 translate-middle text-center px-3">
+        <h1 class="display-4 fw-bold">Добро пожаловать в CineVerse!</h1>
+        <p class="lead mb-4">
+            Погружайтесь в мир кино — играя!
+        </p>
+        <a href="{% url 'catalog' %}" class="btn btn-primary btn-lg">Перейти в каталог</a>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="section-title">Подборка: главное</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for movie in featured_movies %}
+            {% include "partials/movie_card.html" with movie=movie %}
+        {% empty %}
+            <p>Фильмы не найдены.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="section-title">Подборка: в тренде</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for movie in trending_movies %}
+            {% include "partials/movie_card.html" with movie=movie %}
+        {% empty %}
+            <p>Фильмы не найдены.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="section-title">Подборка: новинки</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for movie in new_movies %}
+            {% include "partials/movie_card.html" with movie=movie %}
+        {% empty %}
+            <p>Фильмы не найдены.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

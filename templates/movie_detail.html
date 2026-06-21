@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        {% if movie.poster_url %}
+            <img src="{{ movie.poster_url }}" class="img-fluid rounded-4 shadow" alt="{{ movie.title }}">
+        {% else %}
+            <div class="movie-poster-placeholder detail-placeholder d-flex align-items-center justify-content-center rounded-4">
+                Нет постера
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-8">
+        <span class="badge bg-secondary mb-2">{{ movie.get_content_type_display }}</span>
+        <h1>{{ movie.title }}</h1>
+        {% if movie.original_title %}
+            <p class="text-soft">{{ movie.original_title }}</p>
+        {% endif %}
+
+        <p><strong>Год:</strong> {{ movie.year }}</p>
+        <p><strong>Жанр:</strong> {{ movie.genres.all|join:", " }}</p>
+        {% if movie.country %}
+            <p><strong>Страна:</strong> {{ movie.country }}</p>
+        {% endif %}
+        <p><strong>Режиссеры:</strong> {{ movie.directors }}</p>
+        <p><strong>Актеры:</strong> {{ movie.actors }}</p>
+        <p><strong>Рейтинг:</strong> {{ movie.avg_rating|floatformat:1 }} ({{ review_count }} оценок)</p>
+
+        <div class="mb-4">
+            <p>{{ movie.description }}</p>
+        </div>
+
+        {% if request.user.is_authenticated %}
+            <div class="d-flex gap-2 mb-4">
+                <button id="watchlist-btn" class="btn {{ in_watchlist|yesno:"btn-outline-danger,btn-warning" }}"
+                    data-url="{% url 'watchlist_add' movie.id %}"
+                    data-remove-url="{% url 'watchlist_remove' movie.id %}"
+                    data-in-watchlist="{{ in_watchlist|yesno:'true,false' }}">
+                    {% if in_watchlist %}Удалить из "Смотреть позже"{% else %}Добавить в "Смотреть позже"{% endif %}
+                </button>
+            </div>
+        {% else %}
+            <p class="text-soft">Чтобы добавить фильм в свой список и написать рецензию, войдите в систему.</p>
+        {% endif %}
+    </div>
+</div>
+
+<section class="mt-5">
+    <h2 class="mb-3">Рецензии</h2>
+
+    {% if request.user.is_authenticated %}
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <form method="post" action="{% url 'review_add' movie.id %}" id="review-form">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ review_form.rating.label }}</label>
+                        {{ review_form.rating }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ review_form.text.label }}</label>
+                        {{ review_form.text }}
+                    </div>
+                    <button class="btn btn-primary">Опубликовать рецензию</button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+    <div id="reviews-container">
+    {% if reviews %}
+        {% for review in reviews %}
+            <div class="card app-card mb-3">
+                <div class="card-body d-flex gap-3">
+                    <!-- Аватар -->
+                    <a href="{% url 'public_profile' review.user.id %}">
+                        {% if review.user.image %}
+                            <img src="{{ review.user.image.url }}" alt="{{ review.user.username }}" class="rounded-circle" width="48" height="48">
+                        {% else %}
+                            <img src="/static/images/default-avatar.png" alt="Avatar" class="rounded-circle" width="48" height="48">
+                        {% endif %}
+                    </a>
+                    <!-- Содержание отзыва -->
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'public_profile' review.user.id %}" class="fw-bold text-decoration-none text-white">
+                                {{ review.user.username }}
+                            </a>
+                            <span>Оценка: {{ review.rating }}/10</span>
+                        </div>
+                        <p class="mt-2 mb-1">{{ review.text }}</p>
+                        <small class="text-soft">{{ review.created_at|date:"d.m.Y H:i" }}</small>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p id="no-reviews">Пока ничего нет.</p>
+    {% endif %}
+    </div>
+</section>
+
+<script src="/static/js/movie_detail.js"></script>
+{% endblock %}

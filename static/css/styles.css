@@ -1,0 +1,332 @@
+/* ===== ОСНОВНЫЕ СТИЛИ ===== */
+body {
+    background: #0b1020;
+    color: #f3f4f6;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.app-navbar {
+    background: linear-gradient(90deg, #111827, #0f172a);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== КАРТОЧКИ ===== */
+.app-card,
+.movie-card {
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #f3f4f6;
+    border-radius: 20px;
+}
+
+/* ===== ГЕРОЙ БАННЕР ===== */
+.hero-banner {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    color: #fff;
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+.section-title {
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+/* ===== ПОСТЕРЫ ФИЛЬМОВ ===== */
+.movie-poster {
+    height: 360px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.movie-poster-placeholder,
+.detail-placeholder {
+    height: 360px;
+    background: #1f2937;
+    color: #9ca3af;
+}
+
+/* ===== СПИСОК ОЖИДАНИЯ (WATCHLIST) ===== */
+.watchlist-poster {
+    width: 64px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.watchlist-item {
+    color: inherit;
+    background: rgba(255,255,255,0.03);
+    padding: 12px;
+    border-radius: 14px;
+}
+
+/* ===== ДОСТИЖЕНИЯ ===== */
+.achievement-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+/* ===== ПРОГРЕСС-БАРЫ ===== */
+.progress {
+    background: #1f2937;
+    height: 10px;
+    border-radius: 999px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+/* ===== ТЕКСТ ===== */
+.text-soft {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== ИКОНКИ ДОСТИЖЕНИЙ ===== */
+.achievement-icon {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* ===== ПРОФИЛЬ ===== */
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.15);
+}
+
+.level-progress {
+    height: 16px;
+    background: #1f2937;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.level-progress .progress-bar {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+/* ===== РЕЙТИНГ (LEADERBOARD) ===== */
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.leaderboard-row {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    transition: background 0.2s, transform 0.1s;
+    gap: 16px;
+}
+
+.leaderboard-row:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Место */
+.leaderboard-row .col-position {
+    width: 60px;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ffc107;
+}
+
+/* Пользователь */
+.leaderboard-row .col-user {
+    width: 240px;
+    flex-shrink: 0;
+}
+
+/* Группа статистики */
+.leaderboard-row .stats-group {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.leaderboard-row .stat-item {
+    text-align: right;
+    min-width: 80px;
+}
+
+.leaderboard-row .stat-label {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.leaderboard-row .stat-value {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #f3f4f6;
+}
+
+/* Топ-3 выделение */
+/* 1 место - ЗОЛОТО */
+.leaderboard-row.top-three:first-child {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 193, 7, 0.05) 100%);
+    border-left: 3px solid #ffc107;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.leaderboard-row.top-three:first-child img.rounded-circle {
+    box-shadow: 0 0 0 2px #ffc107, 0 0 0 4px rgba(255, 193, 7, 0.2);
+}
+
+/* 2 место - СЕРЕБРО (усиленное) */
+.leaderboard-row.top-three:nth-child(2) {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.25) 0%, rgba(192, 192, 192, 0.08) 100%);
+    border-left: 3px solid #e0e0e0;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 0 12px rgba(192, 192, 192, 0.15);
+}
+
+.leaderboard-row.top-three:nth-child(2) img.rounded-circle {
+    box-shadow: 0 0 0 2px #e0e0e0, 0 0 0 4px rgba(192, 192, 192, 0.3);
+}
+
+.leaderboard-row.top-three:nth-child(2) .col-position {
+    color: #e0e0e0;
+    text-shadow: 0 0 5px rgba(192, 192, 192, 0.5);
+}
+
+/* 3 место - БРОНЗА */
+.leaderboard-row.top-three:nth-child(3) {
+    background: linear-gradient(135deg, rgba(205, 127, 50, 0.12) 0%, rgba(205, 127, 50, 0.04) 100%);
+    border-left: 3px solid #cd7f32;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.leaderboard-row.top-three:nth-child(3) img.rounded-circle {
+    box-shadow: 0 0 0 2px #cd7f32, 0 0 0 4px rgba(205, 127, 50, 0.2);
+}
+
+.leaderboard-row.top-three:nth-child(3) .col-position {
+    color: #cd7f32;
+}
+
+/* Жирный шрифт для статистики топ-3 */
+.leaderboard-row.top-three .stat-value {
+    font-weight: 700;
+}
+
+/* Бейджи */
+.leaderboard-row .badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.leaderboard-row .badge.bg-warning {
+    background: #ffc107 !important;
+    color: #000 !important;
+}
+
+.leaderboard-row .badge.bg-secondary {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #f3f4f6 !important;
+}
+
+/* Аватар */
+.leaderboard-row img.rounded-circle {
+    object-fit: cover;
+    background: #1f2937;
+}
+
+/* ===== TOAST-УВЕДОМЛЕНИЯ ===== */
+.toast-container-custom {
+    position: fixed;
+    top: 86px;
+    right: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(360px, calc(100vw - 32px));
+}
+
+.app-toast {
+    margin: 0;
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.app-toast.is-hiding {
+    opacity: 0;
+    transform: translateX(24px);
+}
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ РЕЙТИНГА ===== */
+@media (max-width: 768px) {
+    .leaderboard-row {
+        flex-wrap: wrap;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .leaderboard-row .col-position {
+        width: 45px;
+        font-size: 1rem;
+    }
+
+    .leaderboard-row .col-user {
+        width: calc(100% - 60px);
+    }
+
+    .leaderboard-row .stats-group {
+        width: 100%;
+        margin-top: 8px;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .leaderboard-row .stat-item {
+        min-width: auto;
+        flex: 1;
+    }
+
+    .leaderboard-row .stat-label {
+        font-size: 0.65rem;
+    }
+
+    .leaderboard-row .stat-value {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .leaderboard-row .stats-group {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .leaderboard-row .stat-item {
+        flex: 1 1 calc(50% - 10px);
+    }
+}

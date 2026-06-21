@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if is_own_profile %}Мой профиль{% else %}Профиль пользователя{% endif %}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% if is_own_profile %}Мой профиль{% else %}Профиль пользователя{% endif %}</h1>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card app-card">
+            <div class="card-body">
+                <h2 class="h5">Основная информация</h2>
+
+                <div class="user-main-info mb-3">
+                    <div><strong>Имя пользователя:</strong> {{ profile_user.username }}</div>
+
+                    {% if is_own_profile %}
+                        <div><strong>Email:</strong> {{ profile_user.email }}</div>
+                    {% endif %}
+                    <div><strong>Дата регистрации:</strong> {{ profile_user.date_joined|date:"d.m.Y H:i" }}</div>
+                </div>
+
+                <div class="mb-3 text-center">
+                    {% if profile_user.image %}
+                        <img src="{{ profile_user.image.url }}" alt="Аватар" class="profile-avatar mb-3">
+                    {% else %}
+                        <img src="/static/images/default-avatar.png" alt="Аватар" class="profile-avatar mb-3">
+                    {% endif %}
+                </div>
+
+                {% if is_own_profile %}
+                    <form method="post" enctype="multipart/form-data" action="{% url 'upload_avatar' %}">
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <input type="file" name="avatar" class="form-control">
+                        </div>
+                        <button class="btn btn-sm btn-outline-light">Загрузить аватар</button>
+                    </form>
+                {% endif %}
+
+                {% if profile_data %}
+                    <hr>
+
+                    <div class="level-card mt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong>Уровень {{ profile_data.current_level }}</strong>
+                        </div>
+
+                        <div class="progress level-progress">
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {% widthratio profile_data.total_points profile_data.next_level_points 100 %}%;"
+                            ></div>
+                        </div>
+
+                        <div class="small text-soft mt-2">
+                            {{ profile_data.total_points }} / {{ profile_data.next_level_points }} очков
+                        </div>
+                    </div>
+
+                    {% if profile_data.stats %}
+                        <h3 class="h6 mt-4 fw-bold">Статистика</h3>
+                        <ul class="list-unstyled">
+                            <li>Входы: {{ profile_data.stats.login_count }}</li>
+                            <li>Просмотры: {{ profile_data.stats.view_count }}</li>
+                            <li>Добавления в список: {{ profile_data.stats.watchlist_add_count }}</li>
+                            <li>Рецензии: {{ profile_data.stats.review_count }}</li>
+                        </ul>
+                    {% endif %}
+                {% else %}
+                    <p class="text-soft">Данные геймификации временно недоступны.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Достижения</h2>
+                    {% if is_own_profile %}
+                        <button type="button" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#allAchievementsModal">
+                            Каталог достижений
+                        </button>
+                    {% endif %}
+                </div>
+
+                {% if profile_data and profile_data.achievements %}
+                    <div class="row row-cols-3 row-cols-md-4 row-cols-lg-6 g-3">
+                        {% for achievement in profile_data.achievements %}
+                            <div class="col text-center">
+                                <img
+                                    src="{% static 'achievement_icons/'|add:achievement.code|add:'.png' %}"
+                                    alt="{{ achievement.name }}"
+                                    class="achievement-icon mb-2"
+                                    onerror="this.onerror=null;this.src='{% static 'achievement_icons/default.png' %}';"
+                                >
+                                <div class="small text-white">{{ achievement.name }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>У пользователя пока нет достижений.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if is_own_profile %}
+            <div class="card app-card mb-4">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Задания</h2>
+
+                    {% if profile_data and profile_data.quests %}
+                        {% for quest in profile_data.quests %}
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ quest.name }}</strong>
+                                    <span>{{ quest.current_value }}/{{ quest.target_value }}</span>
+                                </div>
+
+                                <div class="progress mt-2">
+                                    <div
+                                        class="progress-bar"
+                                        role="progressbar"
+                                        style="width: {% widthratio quest.current_value quest.target_value 100 %}%"
+                                    ></div>
+                                </div>
+
+                                <small class="text-soft">{{ quest.description }}</small>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>Задания недоступны.</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Смотреть позже</h2>
+
+                {% if watchlist %}
+                    <div class="row row-cols-1 row-cols-md-2 g-3">
+                        {% for item in watchlist %}
+                            <div class="col">
+                                <a href="{% url 'movie_detail' item.movie.slug %}" class="watchlist-item d-flex gap-3">
+                                    {% if item.movie.poster_url %}
+                                        <img src="{{ item.movie.poster_url }}" alt="{{ item.movie.title }}" class="watchlist-poster">
+                                    {% endif %}
+
+                                    <div>
+                                        <div class="fw-bold">{{ item.movie.title }}</div>
+                                        <div class="text-soft small">
+                                            {{ item.movie.year }} • {{ item.movie.genres.all|join:", " }}
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>Список пока пуст.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="allAchievementsModal" tabindex="-1" aria-labelledby="allAchievementsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title" id="allAchievementsModalLabel">Все достижения</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                    {% for achievement in all_achievement_items %}
+                        <div class="col">
+                            <div class="achievement-box d-flex gap-3 align-items-center">
+                                <img
+                                    src="{% static 'achievement_icons/'|add:achievement.code|add:'.png' %}"
+                                    alt="{{ achievement.name }}"
+                                    class="achievement-icon"
+                                    onerror="this.onerror=null;this.src='{% static 'achievement_icons/default.png' %}';"
+                                >
+                                <div>
+                                    <strong>{{ achievement.name }}</strong>
+                                    <div class="small text-soft">{{ achievement.description }}</div>
+                                    <div class="small mt-2">+{{ achievement.reward_points }} очков</div>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>Список достижений временно недоступен.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
